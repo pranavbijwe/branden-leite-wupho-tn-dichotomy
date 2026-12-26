@@ -47,6 +47,11 @@ The full self-contained proof is in [`PROOF.md`](PROOF.md).
 | [`verify/audit_lean.py`](verify/audit_lean.py) | Mechanical Lean audit: exhaustive `#print axioms` on every public theorem, forbidden-token scan, `autoImplicit false` check, anti-vacuity inhabitation check. | **PASS**, 0 warnings |
 | [`verify/replay.sh`](verify/replay.sh) | One-command replay of the Lean compile, strict Lean audit, and exact Python verifier. | exit `0` |
 
+### Scope of Lean 4 Formalization
+
+- **Formally kernel-checked in Lean 4 (`lean/BrandenWuphoDichotomy.lean`, zero Mathlib):** defines partial orders (`IsPartialOrder`), wupho upper-count slices (`upper`, `IsWupho`), and exact longest-chain quasi-rank (`Reaches`, `IsQuasiRank`), and proves abstract chain-inclusion and row-monotonicity (`upper_length_le_of_le`, `row_monotone_of_wupho`), complete concrete realizations of the 24-element wupho poset for $`R^{(3)}`$ (`poset24_realizes_R3`) and the 6-element wupho poset for the non-$`\mathrm{TN}`$ matrix $`M`$ (`poset6_realizes_nonTN`, including `mNonTN_not_TN`), the exact scaled Whitney bidiagonal identity $`2 R(n+1, k+1) = B_2(n, k) + \mu_2(n) R(n, k+1)`$ and nonnegativity/bidiagonality of $`B_2`$ for all $`n, k \in \mathbb{N}`$ (`whitney_bidiagonal_identity`, `B2_nonneg`, `B2_bidiagonal`), the 2-subsets-of-a-3-set intersection lemma (`two_subsets_of_three_intersect`), the abstract stabilizing-pairs contradiction (`stabilizing_pairs_contradiction`), and the non-$`\mathrm{TN}`$ counting impossibility (`nonTn_counting_impossibility`).
+- **Proved in prose / verified computationally outside Lean 4:** Lean 4 does **not** formalize the general finite-$`N`$ top-down type/block/clone realization construction of Theorem A for arbitrary row-monotone matrices, the proof that Whitney bidiagonal factorization with nonnegative lower bidiagonal factors implies total nonnegativity (nonnegativity of all minors) of the infinite matrix $`R`$, the $`\lvert L_0 \rvert = 1`$ impossibility for $`R^{(3)}`$, or the bipartite component analysis and layer-stabilization induction showing that any infinite locally finite wupho poset realizing $`R`$ produces the hypotheses of `stabilizing_pairs_contradiction`. Those arguments are proved in [`PROOF.md`](PROOF.md) and checked computationally across 16 adversarial + 120 random matrices, 48,619 exact Bareiss minors of $`R^{(8)}`$, exact rational Whitney reduction up to $`N = 50`$, and CP-SAT diagnostics in [`verify/verify_branden_wupho.py`](verify/verify_branden_wupho.py).
+
 **Quick start:**
 
 ```bash
@@ -58,7 +63,7 @@ Requirements: `lean` 4.37.1 (zero Mathlib) and `python3` (standard library only;
 ## Files
 
 - `PROOF.md` — full proof of Theorems A and B.
-- `lean/BrandenWuphoDichotomy.lean` — standalone Lean 4 formalization.
+- `lean/BrandenWuphoDichotomy.lean` — standalone Lean 4 formalization of the combinatorial/algebraic core.
 - `verify/verify_branden_wupho.py` — exact Python verifier.
 - `verify/audit_lean.py` — mechanical Lean audit script.
 - `verify/replay.sh` — one-command replay.
@@ -71,6 +76,6 @@ Requirements: `lean` 4.37.1 (zero Mathlib) and `python3` (standard library only;
 **Transparent AI disclosure:**
 
 - **Gemini 4 Neon** — orchestration; finite-vs-infinite scope diagnosis; isolated 5-Gate Blind Skeptical Referee verification; Whitney bidiagonal $`\mathrm{TN}`$ verification and the explicit $`\tfrac12`$-factor polish; independent OR-Tools CP-SAT cross-check.
-- **DeepSeek** — finite-$`N`$ top-down wupho construction; infinite-$`N`$ $`\mathrm{TN}`$ counterexample and stabilizing-pair impossibility proof; exact Z3/Python verifiers; standalone Lean 4 formalization; release packaging.
+- **DeepSeek** — finite-$`N`$ top-down wupho construction; infinite-$`N`$ $`\mathrm{TN}`$ counterexample and stabilizing-pair impossibility proof; exact Z3/Python verifiers; standalone Lean 4 core formalization; release packaging.
 
 Every counterexample, minor, poset axiom, quasi-rank, and algebraic identity was independently re-verified from scratch in exact arithmetic and in Lean 4's kernel before release.
